@@ -59,6 +59,9 @@
   .gallery .wide{grid-column:1/-1}
   .gallery.two{grid-template-columns:1fr 1.5fr}
   .gallery.pair{grid-template-columns:1fr 1fr;align-items:center}
+  .gallery.small{grid-template-columns:repeat(4,1fr)}
+  .gallery.small .tile img{aspect-ratio:4/3}
+  .gallery.pair{max-width:680px}
   figure{margin:0}
   figure img, figure video{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
   .tile img, .tile video{aspect-ratio:3/4;object-fit:cover;height:auto}
@@ -77,6 +80,7 @@
     h1{font-size:1.9rem}
     .gallery{grid-template-columns:1fr 1fr}
     .gallery.two,.gallery.pair{grid-template-columns:1fr}
+    .gallery.small{grid-template-columns:1fr 1fr}
     .skills{grid-template-columns:1fr}
     .skills dd{margin-bottom:8px}
   }
@@ -94,7 +98,7 @@
     </div>
     <h1>Sıla Karaarslan</h1>
     <p class="role"><span class="de">Mechatronics-Studentin (B.Eng.) · THWS Würzburg-Schweinfurt</span><span class="en">Mechatronics student (B.Eng.) · THWS Würzburg-Schweinfurt</span></p>
-    <p class="focus"><span class="de">Robotik · Automatisierung · CAD-Konstruktion · IoT</span><span class="en">Robotics · Automation · CAD design · IoT</span></p>
+    <p class="focus"><span class="de">Projekte in Robotik, Automatisierung, CAD-Konstruktion und IoT</span><span class="en">Projects in robotics, automation, CAD design and IoT</span></p>
     <p class="avail"><span class="de">Auf der Suche nach einem Pflichtpraktikum ab März 2027</span><span class="en">Looking for a mandatory internship from March 2027</span></p>
     <div class="btns">
       <a class="btn primary" href="#projekte"><span class="de">Projekte ansehen</span><span class="en">View projects</span></a>
@@ -168,12 +172,12 @@
 
       <p class="label"><span class="de">Mein Anteil</span><span class="en">My contributions</span></p>
       <ul class="de">
-        <li>Geschwindigkeit per Sense-HAT-Joystick und ISA-Logik (Vergleich mit dem Tempolimit, LED grün/rot)</li>
+        <li>Simulierte Fahrzeuggeschwindigkeit per Sense-HAT-Joystick; ISA-Logik (Vergleich mit dem Tempolimit, LED grün/rot)</li>
         <li>Gefahrenwarnung: Erschütterung per IMU erkennen und als JSON per MQTT senden</li>
         <li>Python-Skript für die Trainingsbilder, Function-Nodes in Node-RED (JavaScript)</li>
       </ul>
       <ul class="en">
-        <li>Speed via the Sense HAT joystick and the ISA logic (comparison with the limit, LED green/red)</li>
+        <li>Simulated vehicle speed controlled via the Sense HAT joystick; ISA logic (comparison with the limit, LED green/red)</li>
         <li>Hazard warning: detecting a shake with the IMU and sending it as JSON via MQTT</li>
         <li>Python script for the training images, function nodes in Node-RED (JavaScript)</li>
       </ul>
@@ -183,11 +187,15 @@
       <p class="meta" style="margin-top:12px"><span class="de">Im Labor davor (seit 10/2026): Raspberry Pi 5 unter Linux, Sense HAT mit Python, Node-RED-Dashboards, MQTT mit Mosquitto.</span><span class="en">Earlier in the lab (since 10/2026): Raspberry Pi 5 on Linux, Sense HAT with Python, Node-RED dashboards, MQTT with Mosquitto.</span></p>
 
       <ul class="tags"><li>Raspberry Pi 5</li><li>Node-RED</li><li>Teachable Machine</li><li>MQTT</li><li>Python</li><li>JavaScript</li></ul>
-      <div class="gallery two">
-        <figure><img src="img/isa_aufbau.jpg" alt="Prototyp: 50-Schild vor der Pi-Kamera, Dashboard mit SPEEDING" loading="lazy">
-          <figcaption><span class="de">Prototyp im Labor</span><span class="en">Prototype in the lab</span></figcaption></figure>
-        <figure><img src="img/isa_dashboard.jpg" alt="Node-RED-Dashboard: Schild 50 erkannt, 70 km/h, SPEEDING" loading="lazy">
+      <div class="gallery small">
+        <figure class="tile"><a href="img/isa_dashboard.jpg"><img src="img/isa_dashboard.jpg" alt="Node-RED-Dashboard: Schild 50 erkannt, 70 km/h, SPEEDING" loading="lazy"></a>
           <figcaption><span class="de">Dashboard: Schild 50 erkannt, 70 km/h → SPEEDING</span><span class="en">Dashboard: sign 50 detected, 70 km/h → SPEEDING</span></figcaption></figure>
+        <figure class="tile"><a href="img/isa_led_gruen.jpg"><img src="img/isa_led_gruen.jpg" alt="Sense-HAT-LED-Matrix leuchtet grün" loading="lazy"></a>
+          <figcaption><span class="de">LED grün: im Tempolimit</span><span class="en">LED green: within the limit</span></figcaption></figure>
+        <figure class="tile"><a href="img/isa_led_rot.jpg"><img src="img/isa_led_rot.jpg" alt="Sense-HAT-LED-Matrix leuchtet rot" loading="lazy"></a>
+          <figcaption><span class="de">LED rot: Tempolimit überschritten</span><span class="en">LED red: speed limit exceeded</span></figcaption></figure>
+        <figure class="tile contain"><a href="img/isa_car2x.jpg"><img src="img/isa_car2x.jpg" alt="Empfangene Car2X-Warnungen im Dashboard" loading="lazy"></a>
+          <figcaption><span class="de">Empfangene Car2X-Warnungen</span><span class="en">Received Car2X warnings</span></figcaption></figure>
       </div>
     </article>
 
@@ -202,7 +210,7 @@
 
       <ul class="tags"><li>Siemens TIA Portal</li><li>SPS / PLC</li><li>GRAFCET</li><li><span class="de">Testfälle</span><span class="en">Test cases</span></li><li>KUKA</li></ul>
       <div class="gallery pair">
-        <figure><img src="img/grafcet.png" alt="GRAFCET der Aufzugssteuerung" loading="lazy">
+        <figure><a href="img/grafcet.png"><img src="img/grafcet.png" alt="GRAFCET der Aufzugssteuerung" loading="lazy"></a>
           <figcaption><span class="de">GRAFCET der Aufzugssteuerung (Ausschnitt)</span><span class="en">GRAFCET of the elevator control (excerpt)</span></figcaption></figure>
         <figure><a href="img/digital_hwc.jpg"><img src="img/digital_hwc.jpg" alt="Verbindungsprogrammierte Steuerung in Digital" loading="lazy"></a>
           <figcaption><span class="de">Simulation in Digital: S12 gedrückt, Kabine nicht im untersten Stockwerk</span><span class="en">Simulation in Digital: S12 pressed, cabin not at the bottom floor</span></figcaption></figure>
