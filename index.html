@@ -58,6 +58,7 @@
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:18px 0 0;align-items:start}
   .gallery .wide{grid-column:1/-1}
   .gallery.two{grid-template-columns:1fr 1.5fr}
+  .gallery.pair{grid-template-columns:1fr 1fr;align-items:center}
   figure{margin:0}
   figure img, figure video{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
   .tile img, .tile video{aspect-ratio:3/4;object-fit:cover;height:auto}
@@ -75,7 +76,7 @@
     header{padding:20px 0 32px}
     h1{font-size:1.9rem}
     .gallery{grid-template-columns:1fr 1fr}
-    .gallery.two{grid-template-columns:1fr}
+    .gallery.two,.gallery.pair{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr}
     .skills dd{margin-bottom:8px}
   }
@@ -110,12 +111,12 @@
     <!-- 1 Fraunhofer -->
     <article class="project">
       <h3><span class="de">Automatisierte Handhabung von Batteriefolien</span><span class="en">Automated Handling of Battery Foils</span></h3>
-      <p class="meta"><span class="de">Industrieprojekt mit Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · Team aus 6 Studierenden</span><span class="en">Industry project with Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · team of 6 students</span></p>
+      <p class="meta"><span class="de">THWS-Industrieprojekt in Kooperation mit Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · Team aus 6 Studierenden</span><span class="en">THWS industry project in collaboration with Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · team of 6 students</span></p>
 
       <p class="de">Für das Batterierecycling sollte ein Yaskawa GP7 mit einem Gecko-Tape-Greifer die Separatorfolie von der Zelle abziehen.</p>
       <p class="en">For battery recycling, a Yaskawa GP7 was to pull the separator foil off the cell with a gecko-tape gripper.</p>
 
-      <p class="label"><span class="de">Mein Anteil</span><span class="en">My part</span></p>
+      <p class="label"><span class="de">Mein Anteil</span><span class="en">My contributions</span></p>
       <ul class="de">
         <li>Alle 3D-Konstruktionen in Fusion 360 inkl. technischer Zeichnungen; den Hanger habe ich allein konstruiert</li>
         <li>Anpassung der Bauteile an den Arbeitsraum des Roboters, FDM-3D-Druck (PLA)</li>
@@ -162,10 +163,10 @@
       <h3>Connected ISA: <span class="de">Intelligenter Geschwindigkeitsassistent mit Car2X-Warnungen</span><span class="en">Intelligent Speed Assistance with Car2X Warnings</span></h3>
       <p class="meta"><span class="de">Abschlussprojekt im Labor Internet of Things, THWS · 11/2026 – 12/2026 · Team aus 3 Studierenden</span><span class="en">Final project of the Internet of Things Lab, THWS · 11/2026 – 12/2026 · team of 3 students</span></p>
 
-      <p class="de">Ein Raspberry Pi 5 als vernetztes Fahrzeug: Die Kamera erkennt Verkehrsschilder (30, 50, STOP) und setzt das Tempolimit. Bei zu hoher Geschwindigkeit warnen LED-Matrix und Node-RED-Dashboard; bei starker Erschütterung wird eine Car2X-Gefahrenwarnung per MQTT gesendet.</p>
-      <p class="en">A Raspberry Pi 5 as a connected vehicle: the camera recognises traffic signs (30, 50, STOP) and sets the speed limit. When speeding, the LED matrix and a Node-RED dashboard warn the driver; a strong shake triggers a Car2X hazard warning via MQTT.</p>
+      <p class="de">Ein Raspberry Pi 5 als vernetztes Fahrzeug: Die Kamera erkennt mit einem Teachable-Machine-Modell Verkehrsschilder (30, 50, STOP) und setzt das Tempolimit. Bei zu hoher Geschwindigkeit warnen LED-Matrix und Node-RED-Dashboard; bei starker Erschütterung wird eine Car2X-Gefahrenwarnung per MQTT gesendet.</p>
+      <p class="en">A Raspberry Pi 5 as a connected vehicle: the camera recognises traffic signs (30, 50, STOP) with a Teachable Machine model and sets the speed limit. When speeding, the LED matrix and a Node-RED dashboard warn the driver; a strong shake triggers a Car2X hazard warning via MQTT.</p>
 
-      <p class="label"><span class="de">Mein Anteil</span><span class="en">My part</span></p>
+      <p class="label"><span class="de">Mein Anteil</span><span class="en">My contributions</span></p>
       <ul class="de">
         <li>Geschwindigkeit per Sense-HAT-Joystick und ISA-Logik (Vergleich mit dem Tempolimit, LED grün/rot)</li>
         <li>Gefahrenwarnung: Erschütterung per IMU erkennen und als JSON per MQTT senden</li>
@@ -200,9 +201,13 @@
       <p class="meta"><span class="de">Außerdem: Siemens TIA Portal V18 (Kontaktplan, GRAFCET), Selbsthaltung und Verriegelung, Teach-in am KUKA KR 6 R900.</span><span class="en">Also: Siemens TIA Portal V18 (ladder logic, GRAFCET), latching and interlocking, teach-in on a KUKA KR 6 R900.</span></p>
 
       <ul class="tags"><li>Siemens TIA Portal</li><li>SPS / PLC</li><li>GRAFCET</li><li><span class="de">Testfälle</span><span class="en">Test cases</span></li><li>KUKA</li></ul>
-      <div class="gallery">
-        <figure class="wide"><img src="img/grafcet.png" alt="GRAFCET der Aufzugssteuerung" loading="lazy">
+      <div class="gallery pair">
+        <figure><img src="img/grafcet.png" alt="GRAFCET der Aufzugssteuerung" loading="lazy">
           <figcaption><span class="de">GRAFCET der Aufzugssteuerung (Ausschnitt)</span><span class="en">GRAFCET of the elevator control (excerpt)</span></figcaption></figure>
+        <figure><a href="img/digital_hwc.jpg"><img src="img/digital_hwc.jpg" alt="Verbindungsprogrammierte Steuerung in Digital" loading="lazy"></a>
+          <figcaption><span class="de">Simulation in Digital: S12 gedrückt, Kabine nicht im untersten Stockwerk</span><span class="en">Simulation in Digital: S12 pressed, cabin not at the bottom floor</span></figcaption></figure>
+      </div>
+      <div class="gallery">
         <figure class="tile"><a href="img/tia_kop.jpg"><img src="img/tia_kop.jpg" alt="SPS-Programm im Kontaktplan" loading="lazy"></a>
           <figcaption><span class="de">SPS-Programm im Kontaktplan</span><span class="en">PLC program in ladder logic</span></figcaption></figure>
         <figure class="tile"><a href="img/hwc_schuetze.jpg"><img src="img/hwc_schuetze.jpg" alt="Verbindungsprogrammierte Steuerung mit Schützen" loading="lazy"></a>
