@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sıla Karaarslan · Projekte / Projects</title>
 <meta name="description" content="Projektportfolio von Sıla Karaarslan, Mechatronics-Studentin an der THWS Würzburg-Schweinfurt. Project portfolio of Sıla Karaarslan, Mechatronics student at THWS.">
+<script>
+  (function(){
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch(e){}
+    if (l !== 'de' && l !== 'en') { try { l = localStorage.getItem('lang'); } catch(e){} }
+    if (l === 'de' || l === 'en') document.documentElement.lang = l;
+  })();
+</script>
 <style>
   :root{
     --navy:#1A2238; --ink:#1d2330; --muted:#5B6475; --line:#e3e6ec;
-    --bg:#ffffff; --soft:#f5f6f9; --accent:#7B1E2E; --en:#4a5263;
+    --bg:#ffffff; --soft:#f5f6f9;
   }
+  html[lang="de"] .en, html[lang="en"] .de{display:none !important}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
@@ -17,40 +26,45 @@
   a{color:var(--navy)}
   .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 
-  header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
-  h1{font-size:2.2rem;line-height:1.15;margin:0 0 6px;color:var(--navy);letter-spacing:-.01em}
-  .role{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
-  nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem}
-  nav a{text-decoration:none;color:var(--muted)}
-  nav a:hover{color:var(--navy);text-decoration:underline}
+  header{padding:28px 0 44px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .top{display:flex;justify-content:flex-end;margin-bottom:28px}
+  .langs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .langs button{font:inherit;font-size:.85rem;font-weight:600;padding:4px 12px;border:0;background:none;color:var(--muted);cursor:pointer}
+  html[lang="de"] .langs [data-lang="de"], html[lang="en"] .langs [data-lang="en"]{background:var(--navy);color:#fff}
+  h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px;color:var(--navy);letter-spacing:-.01em}
+  .role{margin:0 0 4px;font-size:1.1rem;color:var(--ink)}
+  .focus{margin:0 0 4px;color:var(--muted)}
+  .avail{margin:14px 0 22px;font-weight:600;color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--navy)}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.ghost{color:var(--navy);background:#fff}
 
   section{padding:40px 0;border-bottom:1px solid var(--line)}
   h2{font-size:1.3rem;color:var(--navy);margin:0 0 18px}
-  h2 .en, h3 .en{color:var(--muted);font-weight:500}
   p{margin:0 0 8px}
-  .en-text{color:var(--en);font-style:italic;margin-bottom:16px}
 
-  .project{padding:28px 0;border-top:1px solid var(--line)}
+  .project{padding:32px 0;border-top:1px solid var(--line)}
   .project:first-of-type{border-top:0;padding-top:0}
-  h3{font-size:1.12rem;margin:0 0 4px;color:var(--ink)}
+  h3{font-size:1.15rem;margin:0 0 4px;color:var(--ink)}
   .meta{color:var(--muted);font-size:.92rem;margin:0 0 14px}
-  .status{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);
-          border:1px solid currentColor;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+  .label{font-weight:600;margin:12px 0 2px}
   ul{margin:0 0 8px;padding-left:20px}
   li{margin:2px 0}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
   .tags li{background:var(--soft);border:1px solid var(--line);border-radius:6px;
            padding:2px 9px;font-size:.84rem;color:var(--ink);margin:0}
 
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:16px 0 0;align-items:start}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:18px 0 0;align-items:start}
   .gallery .wide{grid-column:1/-1}
-  .gallery.g1{grid-template-columns:minmax(0,560px)}
-  @media (max-width:600px){.gallery.g1{grid-template-columns:1fr}}
+  .gallery.two{grid-template-columns:1fr 1.5fr}
   figure{margin:0}
-  figure img, figure video{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
-  figcaption{font-size:.84rem;color:var(--muted);margin-top:4px}
-  .placeholder{aspect-ratio:4/3;border:2px dashed #c9ced8;border-radius:8px;display:flex;
-               align-items:center;justify-content:center;color:#8a92a3;font-size:.85rem;text-align:center;padding:10px}
+  figure img, figure video{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .tile img, .tile video{aspect-ratio:3/4;object-fit:cover;height:auto}
+  .tile.contain img{object-fit:contain}
+  figure a{display:block}
+  figcaption{font-size:.84rem;color:var(--muted);margin-top:4px;line-height:1.4}
+  .sub{font-size:.95rem;font-weight:600;color:var(--navy);margin:22px 0 0}
 
   .skills{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;margin:0}
   .skills dt{font-weight:600;color:var(--navy)}
@@ -58,8 +72,10 @@
   footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem}
 
   @media (max-width:600px){
-    header{padding:36px 0 26px}
-    h1{font-size:1.8rem}
+    header{padding:20px 0 32px}
+    h1{font-size:1.9rem}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery.two{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr}
     .skills dd{margin-bottom:8px}
   }
@@ -69,154 +85,154 @@
 
 <header>
   <div class="wrap">
+    <div class="top">
+      <div class="langs" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de">DE</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
     <h1>Sıla Karaarslan</h1>
-    <p class="role">Mechatronics-Studentin (B.Eng.), THWS Würzburg-Schweinfurt<br>
-      <span lang="en">Mechatronics student (B.Eng.), THWS Würzburg-Schweinfurt</span></p>
-    <nav>
-      <a href="#projekte">Projekte / Projects</a>
-      <a href="#kenntnisse">Kenntnisse / Skills</a>
-      <a href="#kontakt">Kontakt / Contact</a>
-    </nav>
+    <p class="role"><span class="de">Mechatronics-Studentin (B.Eng.) · THWS Würzburg-Schweinfurt</span><span class="en">Mechatronics student (B.Eng.) · THWS Würzburg-Schweinfurt</span></p>
+    <p class="focus"><span class="de">Robotik · Automatisierung · CAD-Konstruktion · IoT</span><span class="en">Robotics · Automation · CAD design · IoT</span></p>
+    <p class="avail"><span class="de">Auf der Suche nach einem Pflichtpraktikum ab März 2027</span><span class="en">Looking for a mandatory internship from March 2027</span></p>
+    <div class="btns">
+      <a class="btn primary" href="#projekte"><span class="de">Projekte ansehen</span><span class="en">View projects</span></a>
+      <a class="btn ghost" href="#kontakt"><span class="de">Kontakt</span><span class="en">Contact</span></a>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <section id="profil">
-    <h2>Profil <span class="en">/ Profile</span></h2>
-    <p>Ich studiere Mechatronics an der Technischen Hochschule Würzburg-Schweinfurt mit den Schwerpunkten Automation and Robotics sowie Automated Systems and Human-Machine Interaction. Auf dieser Seite zeige ich ausgewählte Labor- und Industrieprojekte aus meinem Studium. Ab März 2027 suche ich ein Pflichtpraktikum.</p>
-    <p class="en-text" lang="en">I study Mechatronics at the Technical University of Applied Sciences Würzburg-Schweinfurt, specialising in Automation and Robotics as well as Automated Systems and Human-Machine Interaction. This page shows selected lab and industry projects from my studies. I am looking for a mandatory internship starting in March 2027.</p>
-  </section>
-
   <section id="projekte">
-    <h2>Projekte <span class="en">/ Projects</span></h2>
+    <h2><span class="de">Projekte</span><span class="en">Projects</span></h2>
 
-    <!-- 1 -->
+    <!-- 1 Fraunhofer -->
     <article class="project">
-      <h3>Automatisierte Handhabung von Batteriefolien <span class="en">/ Automated Handling of Battery Foils</span></h3>
-      <p class="meta">Industrieprojekt, THWS in Kooperation mit Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · Team aus 6 Studierenden<br>
-        <span lang="en">Industry project, THWS in cooperation with Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · team of 6 students</span></p>
+      <h3><span class="de">Automatisierte Handhabung von Batteriefolien</span><span class="en">Automated Handling of Battery Foils</span></h3>
+      <p class="meta"><span class="de">Industrieprojekt mit Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · Team aus 6 Studierenden</span><span class="en">Industry project with Fraunhofer ISC Würzburg · 03/2026 – 05/2026 · team of 6 students</span></p>
 
-      <p>Ziel des Projekts war ein Prozess für das Batterierecycling: Ein Roboter (Yaskawa GP7) sollte die Z-gefaltete Separatorfolie mit einem Gecko-Tape-Greifer von der Zelle abziehen, damit Anoden- und Kathodenblätter getrennt werden können.</p>
-      <p class="en-text" lang="en">The project aimed at a battery recycling process: a robot (Yaskawa GP7) was to pull the Z-folded separator foil off the cell with a gecko-tape gripper so that the anode and cathode sheets could be separated.</p>
+      <p class="de">Für das Batterierecycling sollte ein Yaskawa GP7 mit einem Gecko-Tape-Greifer die Separatorfolie von der Zelle abziehen.</p>
+      <p class="en">For battery recycling, a Yaskawa GP7 was to pull the separator foil off the cell with a gecko-tape gripper.</p>
 
-      <p>Mein Anteil:</p>
-      <ul>
-        <li>Alle 3D-Konstruktionen des Projekts in Fusion 360, inkl. technischer Zeichnungen; die Werkzeugablage (Hanger) habe ich allein konstruiert und gezeichnet</li>
-        <li>Vermessung des Roboter-Arbeitsraums und Anpassung der Bauteile daran</li>
-        <li>Auswahl geeigneter Modelle und Filamente für den FDM-3D-Druck</li>
-        <li>Begleitung der Greifversuche; nach Fehlversuchen neue Ideen, u.&nbsp;a. ein Schichtaufbau aus Polyethylen-Schaumstoff (gleichmäßige Kraftverteilung) und Klett (austauschbare Gecko-Tapes)</li>
+      <p class="label"><span class="de">Mein Anteil</span><span class="en">My part</span></p>
+      <ul class="de">
+        <li>Alle 3D-Konstruktionen in Fusion 360 inkl. technischer Zeichnungen; den Hanger habe ich allein konstruiert</li>
+        <li>Anpassung der Bauteile an den Arbeitsraum des Roboters, FDM-3D-Druck (PLA)</li>
+        <li>Nach Fehlversuchen: Schichtaufbau aus Polyethylen-Schaumstoff und Klett für bessere Haftung</li>
       </ul>
-      <p class="en-text" lang="en">My part: all 3D designs of the project in Fusion 360 including technical drawings (I designed and drew the tool holder, the "Hanger", on my own); measuring the robot's workspace and adapting the parts to it; choosing suitable models and filaments for FDM 3D printing; taking part in the gripping tests and, after failed attempts, developing new ideas such as a layered structure of polyethylene foam (even force distribution) and Velcro (swappable gecko tapes).</p>
+      <ul class="en">
+        <li>All 3D designs in Fusion 360 incl. technical drawings; I designed the Hanger on my own</li>
+        <li>Adapting the parts to the robot's workspace, FDM 3D printing (PLA)</li>
+        <li>After failed tests: a layered structure of polyethylene foam and Velcro for better grip</li>
+      </ul>
 
-      <p>Ergebnis: Der Greifer-Prototyp konnte die Folien greifen und ablegen, die Haftung war aber noch nicht zuverlässig und brauchte weitere Verbesserung.</p>
-      <p class="en-text" lang="en">Result: the gripper prototype was able to pick up and place the foils, but the grip was not yet reliable and needed further improvement.</p>
+      <p><strong><span class="de">Ergebnis:</span><span class="en">Result:</span></strong> <span class="de">Greifen und Ablegen funktionierte, die Haftung war aber noch nicht zuverlässig.</span><span class="en">Picking and placing worked, but the grip was not yet reliable.</span></p>
 
-      <ul class="tags"><li>Fusion 360</li><li>Technische Zeichnung</li><li>FDM-3D-Druck (PLA)</li><li>Yaskawa GP7</li><li>Prototyping</li></ul>
-      <div class="gallery g1">
-        <figure><img src="img/greifer_schichtaufbau.jpg" alt="Schichtaufbau des Greifers: Gecko-Tape, Klett, Polyethylen-Schaumstoff" loading="lazy">
-          <figcaption>Schichtaufbau des Greifers: Gecko-Tape, Klett und Polyethylen-Schaumstoff auf einem 3D-gedruckten Grundkörper<br><span lang="en">Layered structure of the gripper: gecko tape, Velcro and polyethylene foam on a 3D-printed base</span></figcaption></figure>
+      <ul class="tags"><li>Fusion 360</li><li><span class="de">Technische Zeichnung</span><span class="en">Technical drawing</span></li><li><span class="de">FDM-3D-Druck</span><span class="en">FDM 3D printing</span></li><li>Yaskawa GP7</li><li>Prototyping</li></ul>
+
+      <div class="gallery">
+        <figure class="tile"><a href="img/fh_folie.jpg"><img src="img/fh_folie.jpg" alt="Greifversuch am Yaskawa GP7" loading="lazy"></a>
+          <figcaption><span class="de">Greifversuch: Abziehen der Separatorfolie</span><span class="en">Gripping test: pulling off the separator foil</span></figcaption></figure>
+        <figure class="tile"><a href="img/fh_aufbau.jpg"><img src="img/fh_aufbau.jpg" alt="Versuchsaufbau am Yaskawa GP7 mit 3D-gedruckten Bauteilen" loading="lazy"></a>
+          <figcaption><span class="de">Versuchsaufbau mit den 3D-gedruckten Bauteilen</span><span class="en">Test setup with the 3D-printed parts</span></figcaption></figure>
+        <figure class="tile contain"><a href="img/greifer_schichtaufbau.jpg"><img src="img/greifer_schichtaufbau.jpg" alt="Schichtaufbau des Greifers" loading="lazy"></a>
+          <figcaption><span class="de">Schichtaufbau: Gecko-Tape, Klett, PE-Schaumstoff</span><span class="en">Layered structure: gecko tape, Velcro, PE foam</span></figcaption></figure>
+        <figure class="tile"><a href="img/fh_geckotapes.jpg"><img src="img/fh_geckotapes.jpg" alt="Gecko-Tapes" loading="lazy"></a>
+          <figcaption><span class="de">Getestete Gecko-Tapes</span><span class="en">Tested gecko tapes</span></figcaption></figure>
+      </div>
+
+      <p class="sub"><span class="de">Technische Zeichnungen (Fusion 360)</span><span class="en">Technical drawings (Fusion 360)</span></p>
+      <ul class="meta" style="margin:6px 0 0">
+        <li><span class="de"><strong>T-Handle:</strong> Unterseite auf die Größe der gelieferten Gecko-Tape-Muster ausgelegt, da Zuschneiden laut Packungsangabe den Schwerpunkt verschieben und die Haftung verschlechtern kann. Eine schräge Führung zentriert ihn, auch wenn der Roboter ihn nicht exakt ablegt. Zweiteilig gedruckt, geschliffen und verklebt.</span><span class="en"><strong>T-Handle:</strong> bottom sized to the supplied gecko-tape samples, since cutting the tape can shift its centre of gravity and weaken the grip according to the package. An inclined guide centres it even if the robot does not place it exactly. Printed in two parts, sanded and glued.</span></li>
+        <li><span class="de"><strong>Hanger:</strong> Form so gewählt, dass Einhängen an der Decke und Entnehmen möglichst einfach sind.</span><span class="en"><strong>Hanger:</strong> shape chosen to make hanging it on the ceiling and removing it as easy as possible.</span></li>
+      </ul>
+      <div class="gallery">
+        <figure class="tile contain"><a href="img/Zeichnung_Hanger.pdf"><img src="img/zeichnung_hanger.png" alt="Technische Zeichnung Hanger" loading="lazy"></a>
+          <figcaption>Hanger (PDF)</figcaption></figure>
+        <figure class="tile contain"><a href="img/Zeichnung_T-Handle.pdf"><img src="img/zeichnung_t_handle.png" alt="Technische Zeichnung T-Handle" loading="lazy"></a>
+          <figcaption>T-Handle (PDF)</figcaption></figure>
+        <figure class="tile contain"><a href="img/Zeichnung_Battery_Mount.pdf"><img src="img/zeichnung_battery_mount.png" alt="Technische Zeichnung Battery Mount" loading="lazy"></a>
+          <figcaption>Battery Mount (PDF)</figcaption></figure>
       </div>
     </article>
 
-    <!-- 2 -->
+    <!-- 2 Connected ISA -->
     <article class="project">
-      <h3>Labor Automatisierung und Robotik <span class="en">/ Automation and Robotics Lab</span></h3>
-      <p class="meta">THWS, Modul Robotics and Lab Work · 10/2025 – 12/2025 · Teamarbeit<br>
-        <span lang="en">THWS, module Robotics and Lab Work · 10/2025 – 12/2025 · team work</span></p>
+      <h3>Connected ISA: <span class="de">Intelligenter Geschwindigkeitsassistent mit Car2X-Warnungen</span><span class="en">Intelligent Speed Assistance with Car2X Warnings</span></h3>
+      <p class="meta"><span class="de">Abschlussprojekt im Labor Internet of Things, THWS · 11/2026 – 12/2026 · Team aus 3 Studierenden</span><span class="en">Final project of the Internet of Things Lab, THWS · 11/2026 – 12/2026 · team of 3 students</span></p>
 
-      <p>Steuerung eines Aufzugsmodells, zuerst verbindungsprogrammiert, dann mit einer SPS. Ich habe die Testfälle auf Modul-, Integrations- und Systemebene geschrieben; anhand der Testergebnisse haben wir die Steuerung im Team verbessert.</p>
-      <p class="en-text" lang="en">Control of an elevator model, first as hardwired control, then with a PLC. I wrote the test cases at module, integration and system level; based on the test results, we improved the control as a team.</p>
-      <ul>
-        <li>Verbindungsprogrammierte Steuerungen (Selbsthaltung, Verriegelung): Simulation in Digital, Verdrahtung am Aufzugsmodell</li>
-        <li>SPS-Programmierung in Siemens TIA Portal V18 (S7-1500) im Kontaktplan; Spezifikation mit Belegungstabellen und GRAFCET</li>
-        <li>Teach-in einer Pick-and-Place-Aufgabe am KUKA KR 6 R900 mit dem smartPAD</li>
+      <p class="de">Ein Raspberry Pi 5 als vernetztes Fahrzeug: Die Kamera erkennt Verkehrsschilder (30, 50, STOP) und setzt das Tempolimit. Bei zu hoher Geschwindigkeit warnen LED-Matrix und Node-RED-Dashboard; bei starker Erschütterung wird eine Car2X-Gefahrenwarnung per MQTT gesendet.</p>
+      <p class="en">A Raspberry Pi 5 as a connected vehicle: the camera recognises traffic signs (30, 50, STOP) and sets the speed limit. When speeding, the LED matrix and a Node-RED dashboard warn the driver; a strong shake triggers a Car2X hazard warning via MQTT.</p>
+
+      <p class="label"><span class="de">Mein Anteil</span><span class="en">My part</span></p>
+      <ul class="de">
+        <li>Geschwindigkeit per Sense-HAT-Joystick und ISA-Logik (Vergleich mit dem Tempolimit, LED grün/rot)</li>
+        <li>Gefahrenwarnung: Erschütterung per IMU erkennen und als JSON per MQTT senden</li>
+        <li>Python-Skript für die Trainingsbilder, Function-Nodes in Node-RED (JavaScript)</li>
       </ul>
-      <p class="en-text" lang="en">Hardwired control (latching, interlocking) simulated in Digital and wired on the elevator model; PLC programming in Siemens TIA Portal V18 (S7-1500) in ladder logic, specified with assignment tables and GRAFCET; teach-in of a pick-and-place task on a KUKA KR 6 R900 using the smartPAD.</p>
-      <ul class="tags"><li>Siemens TIA Portal</li><li>SPS / PLC</li><li>GRAFCET</li><li>Testfälle / Test cases</li><li>KUKA</li></ul>
+      <ul class="en">
+        <li>Speed via the Sense HAT joystick and the ISA logic (comparison with the limit, LED green/red)</li>
+        <li>Hazard warning: detecting a shake with the IMU and sending it as JSON via MQTT</li>
+        <li>Python script for the training images, function nodes in Node-RED (JavaScript)</li>
+      </ul>
+
+      <p><strong><span class="de">Ergebnis:</span><span class="en">Result:</span></strong> <span class="de">Das System funktioniert im Laboraufbau durchgängig. Das Modell verwechselte anfangs 30 und 50; eine farbige Markierung des 50-Schilds löste das im Labor. Für echte Verkehrsschilder wären mehr Trainingsdaten nötig.</span><span class="en">The system works end to end in the lab setup. The model initially confused 30 and 50; marking the 50 sign in colour solved this in the lab. Reliable recognition of real traffic signs would need more training data.</span></p>
+
+      <p class="meta" style="margin-top:12px"><span class="de">Im Labor davor (seit 10/2026): Raspberry Pi 5 unter Linux, Sense HAT mit Python, Node-RED-Dashboards, MQTT mit Mosquitto.</span><span class="en">Earlier in the lab (since 10/2026): Raspberry Pi 5 on Linux, Sense HAT with Python, Node-RED dashboards, MQTT with Mosquitto.</span></p>
+
+      <ul class="tags"><li>Raspberry Pi 5</li><li>Node-RED</li><li>Teachable Machine</li><li>MQTT</li><li>Python</li><li>JavaScript</li></ul>
+      <div class="gallery two">
+        <figure><img src="img/isa_aufbau.jpg" alt="Prototyp: 50-Schild vor der Pi-Kamera, Dashboard mit SPEEDING" loading="lazy">
+          <figcaption><span class="de">Prototyp im Labor</span><span class="en">Prototype in the lab</span></figcaption></figure>
+        <figure><img src="img/isa_dashboard.jpg" alt="Node-RED-Dashboard: Schild 50 erkannt, 70 km/h, SPEEDING" loading="lazy">
+          <figcaption><span class="de">Dashboard: Schild 50 erkannt, 70 km/h → SPEEDING</span><span class="en">Dashboard: sign 50 detected, 70 km/h → SPEEDING</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- 3 Automation Lab -->
+    <article class="project">
+      <h3><span class="de">Labor Automatisierung und Robotik</span><span class="en">Automation and Robotics Lab</span></h3>
+      <p class="meta"><span class="de">THWS, Modul Robotics and Lab Work · 10/2025 – 12/2025 · Teamarbeit</span><span class="en">THWS, module Robotics and Lab Work · 10/2025 – 12/2025 · team work</span></p>
+
+      <p class="de">Steuerung eines Aufzugsmodells, erst verbindungsprogrammiert, dann mit SPS. Ich habe die Testfälle (Modul-, Integrations-, Systemtest) geschrieben; anhand der Ergebnisse haben wir die Steuerung im Team verbessert.</p>
+      <p class="en">Control of an elevator model, first hardwired, then with a PLC. I wrote the test cases (module, integration, system test); based on the results, we improved the control as a team.</p>
+      <p class="meta"><span class="de">Außerdem: Siemens TIA Portal V18 (Kontaktplan, GRAFCET), Selbsthaltung und Verriegelung, Teach-in am KUKA KR 6 R900.</span><span class="en">Also: Siemens TIA Portal V18 (ladder logic, GRAFCET), latching and interlocking, teach-in on a KUKA KR 6 R900.</span></p>
+
+      <ul class="tags"><li>Siemens TIA Portal</li><li>SPS / PLC</li><li>GRAFCET</li><li><span class="de">Testfälle</span><span class="en">Test cases</span></li><li>KUKA</li></ul>
       <div class="gallery">
         <figure class="wide"><img src="img/grafcet.png" alt="GRAFCET der Aufzugssteuerung" loading="lazy">
-          <figcaption>GRAFCET der Aufzugssteuerung (Ausschnitt), erstellt mit GRAFCET Studio<br><span lang="en">GRAFCET of the elevator control (excerpt), made with GRAFCET Studio</span></figcaption></figure>
-        <figure><img src="img/tia_kop.jpg" alt="SPS-Programm im Kontaktplan in Siemens TIA Portal" loading="lazy">
-          <figcaption>SPS-Programm im Kontaktplan (Set/Reset, TON-Timer) in Siemens TIA Portal, CPU 1512C-1 PN<br><span lang="en">PLC program in ladder logic (set/reset, TON timers) in Siemens TIA Portal, CPU 1512C-1 PN</span></figcaption></figure>
-        <figure><img src="img/hwc_schuetze.jpg" alt="Verbindungsprogrammierte Steuerung mit Schützen, Schaltplan und Systemtest-Tabelle" loading="lazy">
-          <figcaption>Verbindungsprogrammierte Steuerung mit Schützen; im Hintergrund Schaltplan aus Digital und Systemtest-Tabelle<br><span lang="en">Hardwired control with contactors; in the background the circuit in Digital and the system test table</span></figcaption></figure>
-        <figure><video src="img/hwc_test.mp4" poster="img/hwc_test_poster.jpg" controls muted playsinline preload="none"></video>
-          <figcaption>Test der verbindungsprogrammierten Steuerung am Aufzugsmodell<br><span lang="en">Testing the hardwired control on the elevator model</span></figcaption></figure>
-        <figure><img src="img/aufzug_sps.jpg" alt="Aufzugsmodell im Labor" loading="lazy">
-          <figcaption>Aufzugsmodell im Labor Steuerungstechnik<br><span lang="en">Elevator model in the control engineering lab</span></figcaption></figure>
-      </div>
-    </article>
-
-    <!-- 3 -->
-    <article class="project">
-      <h3>Labor Internet of Things <span class="en">/ Internet of Things Lab</span> <span class="status">laufend / ongoing</span></h3>
-      <p class="meta">THWS, Modul Automated and Connected Mobility · seit 10/2026<br>
-        <span lang="en">THWS, module Automated and Connected Mobility · since 10/2026</span></p>
-
-      <ul>
-        <li>Inbetriebnahme des Raspberry Pi 5 über die Kommandozeile (Linux), Netzwerkverbindung, Ansteuerung von GPIO-Pins (LED mit berechnetem Vorwiderstand)</li>
-        <li>Sense HAT mit Python: Sensorwerte auslesen und Text auf der LED-Matrix ausgeben</li>
-        <li>Node-RED-Dashboard (Dashboard 2.0) mit Anzeigen für Temperatur, Luftfeuchtigkeit und Luftdruck; Verarbeitung der Daten in Function-Nodes (JavaScript); LED-Warnung abhängig von Sensorwerten</li>
-        <li>MQTT: Mosquitto-Broker auf dem Raspberry Pi, Publish/Subscribe in Node-RED, Austausch von Nachrichten zwischen Geräten; Abruf von Live-Daten über eine Web-API (HTTP-Request)</li>
-      </ul>
-      <p class="en-text" lang="en">Setting up the Raspberry Pi 5 via the Linux command line, network connection and controlling GPIO pins (LED with a calculated series resistor); reading sensor values with Python on the Sense HAT and showing text on its LED matrix; a Node-RED dashboard (Dashboard 2.0) with gauges for temperature, humidity and pressure, data processing in function nodes (JavaScript) and an LED alert based on sensor readings; MQTT with a Mosquitto broker on the Raspberry Pi, publish/subscribe in Node-RED, messages between devices and live data from a web API (HTTP request).</p>
-      <ul class="tags"><li>Node-RED</li><li>Raspberry Pi 5</li><li>JavaScript</li><li>Python</li><li>MQTT</li><li>Linux</li></ul>
-      <div class="gallery g1">
-        <figure><img src="img/iot_dashboard.jpg" alt="Node-RED-Dashboard mit Anzeigen für Luftfeuchtigkeit, Luftdruck und Temperatur" loading="lazy">
-          <figcaption>Node-RED-Dashboard 2.0 mit Anzeigen für Luftfeuchtigkeit, Luftdruck und Temperatur<br><span lang="en">Node-RED Dashboard 2.0 with gauges for humidity, pressure and temperature</span></figcaption></figure>
-      </div>
-    </article>
-
-    <!-- 4 -->
-    <article class="project">
-      <h3>Connected ISA: Intelligent Speed Assistance mit Car2X-Warnungen <span class="en">/ Intelligent Speed Assistance with Car2X Warnings</span></h3>
-      <p class="meta">Abschlussprojekt im Labor Internet of Things, THWS · 11/2026 – 12/2026 · Team aus 3 Studierenden<br>
-        <span lang="en">Final project of the Internet of Things Lab, THWS · 11/2026 – 12/2026 · team of 3 students</span></p>
-
-      <p>Ein Raspberry Pi 5 dient als vernetztes Fahrzeug: Eine Kamera erkennt mit einem Teachable-Machine-Modell Verkehrsschilder (30, 50, STOP) und setzt das Tempolimit. Die Geschwindigkeit wird mit dem Joystick des Sense HAT eingestellt. Ist das Fahrzeug zu schnell, warnen die LED-Matrix und ein Node-RED-Dashboard. Erkennt die IMU eine starke Erschütterung, sendet das Fahrzeug eine Car2X-Gefahrenwarnung per MQTT.</p>
-      <p class="en-text" lang="en">A Raspberry Pi 5 acts as a connected vehicle: a camera with a Teachable Machine model recognises traffic signs (30, 50, STOP) and sets the speed limit. The speed is set with the Sense HAT joystick. If the vehicle is too fast, the LED matrix and a Node-RED dashboard warn the driver. When the IMU detects a strong shake, the vehicle sends a Car2X hazard warning via MQTT.</p>
-
-      <p>Mein Anteil:</p>
-      <ul>
-        <li>Fahrzeuggeschwindigkeit über den Sense-HAT-Joystick und ISA-Logik: Vergleich von Geschwindigkeit und Tempolimit, Anzeige auf der LED-Matrix (grün/rot)</li>
-        <li>Gefahrenwarnung: Erkennung einer starken Erschütterung mit der IMU und Versand als JSON-Nachricht per MQTT</li>
-        <li>Python-Skript zur Aufnahme der Trainingsbilder mit der Pi-Kamera sowie Function-Nodes in Node-RED (JavaScript)</li>
-      </ul>
-      <p class="en-text" lang="en">My part: vehicle speed via the Sense HAT joystick and the ISA logic (comparing speed and speed limit, shown on the LED matrix in green/red); the hazard warning (detecting a strong shake with the IMU and sending it as a JSON message via MQTT); a Python script for capturing training images with the Pi camera, and function nodes in Node-RED (JavaScript).</p>
-
-      <p>Ergebnis: Das System funktioniert durchgängig: Schild erkannt, Tempolimit gesetzt, Warnung bei Überschreitung, Car2X-Nachricht. Da das Modell 30 und 50 anfangs verwechselte, haben wir das 50-Schild innen blau markiert; danach wurde es mit 99–100&nbsp;% Konfidenz erkannt.</p>
-      <p class="en-text" lang="en">Result: the system works end to end: sign recognised, speed limit set, warning when speeding, Car2X message. Because the model initially confused 30 and 50, we marked the inside of the 50 sign blue; after that it was recognised with 99–100&nbsp;% confidence.</p>
-
-      <ul class="tags"><li>Node-RED</li><li>Teachable Machine</li><li>Raspberry Pi 5</li><li>Sense HAT</li><li>MQTT</li><li>JavaScript</li><li>Python</li></ul>
-      <div class="gallery">
-        <figure><img src="img/isa_aufbau.jpg" alt="Prototyp im Labor: 50-Schild vor der Pi-Kamera, rote LED-Matrix und Dashboard mit SPEEDING" loading="lazy">
-          <figcaption>Prototyp: Schild vor der Pi-Kamera, LED-Matrix und Dashboard zeigen die Warnung<br><span lang="en">Prototype: sign in front of the Pi camera, LED matrix and dashboard show the warning</span></figcaption></figure>
-        <figure class="wide"><img src="img/isa_dashboard.jpg" alt="Node-RED-Dashboard: Schild 50 erkannt, 70 km/h, Status SPEEDING" loading="lazy">
-          <figcaption>Dashboard: Schild 50 erkannt (99&nbsp;%), 70 km/h → SPEEDING<br><span lang="en">Dashboard: sign 50 detected (99&nbsp;%), 70 km/h → SPEEDING</span></figcaption></figure>
+          <figcaption><span class="de">GRAFCET der Aufzugssteuerung (Ausschnitt)</span><span class="en">GRAFCET of the elevator control (excerpt)</span></figcaption></figure>
+        <figure class="tile"><a href="img/tia_kop.jpg"><img src="img/tia_kop.jpg" alt="SPS-Programm im Kontaktplan" loading="lazy"></a>
+          <figcaption><span class="de">SPS-Programm im Kontaktplan</span><span class="en">PLC program in ladder logic</span></figcaption></figure>
+        <figure class="tile"><a href="img/hwc_schuetze.jpg"><img src="img/hwc_schuetze.jpg" alt="Verbindungsprogrammierte Steuerung mit Schützen" loading="lazy"></a>
+          <figcaption><span class="de">Verbindungsprogrammierte Steuerung</span><span class="en">Hardwired control</span></figcaption></figure>
+        <figure class="tile"><video src="img/hwc_test.mp4" poster="img/hwc_test_poster.jpg" controls muted playsinline preload="none"></video>
+          <figcaption><span class="de">Test am Aufzugsmodell (Video)</span><span class="en">Test on the elevator model (video)</span></figcaption></figure>
+        <figure class="tile"><a href="img/aufzug_sps.jpg"><img src="img/aufzug_sps.jpg" alt="Aufzugsmodell im Labor" loading="lazy"></a>
+          <figcaption><span class="de">Aufzugsmodell</span><span class="en">Elevator model</span></figcaption></figure>
       </div>
     </article>
 
   </section>
 
   <section id="kenntnisse">
-    <h2>Kenntnisse <span class="en">/ Skills</span></h2>
+    <h2><span class="de">Kenntnisse</span><span class="en">Skills</span></h2>
     <dl class="skills">
-      <dt>Programmierung &amp; Simulation</dt><dd>C++, Python, JavaScript, MATLAB/Simulink</dd>
-      <dt>IoT</dt><dd>Raspberry Pi, Node-RED, MQTT, Linux-Kommandozeile</dd>
-      <dt>Automatisierung &amp; Robotik</dt><dd>Siemens TIA Portal V18 (SPS / PLC), GRAFCET Studio, Digital (Logiksimulation)</dd>
-      <dt>CAD &amp; Fertigung</dt><dd>Fusion 360, FDM-3D-Druck (PLA)</dd>
-      <dt>Messtechnik</dt><dd>Oszilloskop, Digitalmultimeter</dd>
-      <dt>Sprachen / Languages</dt><dd>Türkisch (Muttersprache / native), Deutsch (B2/C1, DSD II), Englisch (C1, IELTS Academic 7.5)</dd>
+      <dt><span class="de">Programmierung &amp; Simulation</span><span class="en">Programming &amp; simulation</span></dt><dd>C++, Python, JavaScript, MATLAB/Simulink</dd>
+      <dt>IoT</dt><dd>Raspberry Pi, Node-RED, MQTT, <span class="de">Linux-Kommandozeile</span><span class="en">Linux command line</span></dd>
+      <dt><span class="de">Automatisierung &amp; Robotik</span><span class="en">Automation &amp; robotics</span></dt><dd>Siemens TIA Portal V18 (<span class="de">SPS</span><span class="en">PLC</span>), GRAFCET Studio, Digital (<span class="de">Logiksimulation</span><span class="en">logic simulation</span>)</dd>
+      <dt><span class="de">CAD &amp; Fertigung</span><span class="en">CAD &amp; manufacturing</span></dt><dd>Fusion 360, <span class="de">technische Zeichnungen, FDM-3D-Druck (PLA)</span><span class="en">technical drawings, FDM 3D printing (PLA)</span></dd>
+      <dt><span class="de">Messtechnik</span><span class="en">Measurement</span></dt><dd><span class="de">Oszilloskop, Digitalmultimeter</span><span class="en">Oscilloscope, digital multimeter</span></dd>
+      <dt><span class="de">Sprachen</span><span class="en">Languages</span></dt><dd><span class="de">Türkisch (Muttersprache), Deutsch (B2/C1, DSD II), Englisch (C1, IELTS Academic 7.5)</span><span class="en">Turkish (native), German (B2/C1, DSD II), English (C1, IELTS Academic 7.5)</span></dd>
     </dl>
   </section>
 
   <section id="kontakt">
-    <h2>Kontakt <span class="en">/ Contact</span></h2>
+    <h2><span class="de">Kontakt</span><span class="en">Contact</span></h2>
     <p>E-Mail: <a href="mailto:sila.karaarslan@study.thws.de">sila.karaarslan@study.thws.de</a><br>
        LinkedIn: <a href="https://www.linkedin.com/in/s%C4%B1la-karaarslan-53b9ba3b7">linkedin.com/in/sıla-karaarslan-53b9ba3b7</a></p>
-    <p>Lebenslauf auf Anfrage.</p>
-    <p class="en-text" lang="en">CV available on request.</p>
+    <p><span class="de">Lebenslauf auf Anfrage.</span><span class="en">CV available on request.</span></p>
   </section>
 
 </main>
@@ -225,5 +241,14 @@
   <div class="wrap">© 2026 Sıla Karaarslan · Schweinfurt</div>
 </footer>
 
+<script>
+  document.querySelectorAll('.langs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang');
+      document.documentElement.lang = l;
+      try { localStorage.setItem('lang', l); } catch(e){}
+    });
+  });
+</script>
 </body>
 </html>
